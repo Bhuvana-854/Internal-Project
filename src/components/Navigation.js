@@ -74,19 +74,20 @@ const Navigation = () => {
             </div>
           ) : (
             <div className="nav-auth">
+              
+              <Link 
+                to="/profile" 
+                className={`nav-item ${location.pathname === '/register' ? 'active' : ''}`}
+                onClick={closeMenu}
+              >
+                Profile
+              </Link>
               <Link 
                 to="/login" 
                 className={`nav-item ${location.pathname === '/login' ? 'active' : ''}`}
                 onClick={closeMenu}
               >
                 Logout
-              </Link>
-              <Link 
-                to="/profile" 
-                className={`nav-item ${location.pathname === '/register' ? 'active' : ''}`}
-                onClick={closeMenu}
-              >
-                profile
               </Link>
             </div>
           )}

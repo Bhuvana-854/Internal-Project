@@ -1,7 +1,6 @@
 // components/Login.js
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { FaGoogle, FaGithub, FaLinkedin } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import '../styles/Login.css';
 
@@ -57,15 +56,6 @@ const Login = () => {
           />
           <button type="submit">Login</button>
         </form>
-
-        <div className="login-options">
-          <p>Or login with:</p>
-          <div className="social-icons">
-            <button className="social-btn google"><FaGoogle /> Google</button>
-            <button className="social-btn github"><FaGithub /> GitHub</button>
-            <button className="social-btn linkedin"><FaLinkedin /> LinkedIn</button>
-          </div>
-        </div>
 
         <div className="signup-link">
           <p>

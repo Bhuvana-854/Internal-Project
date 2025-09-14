@@ -207,6 +207,7 @@
 // export default Home;
 
 // src/components/Home.js
+// src/components/Home.js
 import React, { useState, useEffect, useRef } from 'react';
 import SkillMatrix from './SkillMatrix';
 import SkillForm from './SkillForm';
@@ -223,18 +224,25 @@ const Home = () => {
   const isResizing = useRef(false);
 
   useEffect(() => {
-    // Sample primary skills
+    // Primary Skills Categories
     const sampleSkills = [
-      { id: 1, name: 'Java', level: 'Intermediate' },
-      { id: 2, name: 'Python', level: 'Intermediate' },
-      { id: 3, name: 'C', level: 'Beginner' },
-      { id: 4, name: 'C++', level: 'Intermediate' },
-      { id: 5, name: 'JavaScript', level: 'Intermediate' },
-      { id: 6, name: 'TypeScript', level: 'Beginner' },
-      { id: 7, name: 'React', level: 'Intermediate' },
-      { id: 8, name: 'Angular', level: 'Beginner' },
-      { id: 9, name: 'Vue.js', level: 'Beginner' },
-      { id: 10, name: 'Node.js', level: 'Intermediate' }
+      { id: 1, name: 'Programming Languages' },
+      { id: 2, name: 'Databases' },
+      { id: 3, name: 'Big Data' },
+      { id: 4, name: 'Cloud Platforms' },
+      { id: 5, name: 'DevOps' },
+      { id: 6, name: 'Testing Tools' },
+      { id: 7, name: 'Frameworks' },
+      { id: 8, name: 'Architecture' },
+      { id: 9, name: 'Project Management / Scrum / Agile' },
+      { id: 10, name: 'AI' },
+      { id: 11, name: 'Monitoring Tools' },
+      { id: 12, name: 'Automation' },
+      { id: 13, name: 'Business Analyst' },
+      { id: 14, name: 'Networking & Connectivity' },
+      { id: 15, name: 'Server & Storage Management' },
+      { id: 16, name: 'Security & Compliance' },
+      { id: 17, name: 'Other Skills' }
     ];
     setPrimarySkills(sampleSkills);
   }, []);
@@ -267,13 +275,10 @@ const Home = () => {
 
   const onMouseMove = (e) => {
     if (!isResizing.current || !containerRef.current) return;
-
     const containerWidth = containerRef.current.getBoundingClientRect().width;
     let newLeftWidth = (e.clientX / containerWidth) * 100;
-
     if (newLeftWidth < 20) newLeftWidth = 20;
     if (newLeftWidth > 80) newLeftWidth = 80;
-
     setLeftWidth(newLeftWidth);
   };
 
@@ -334,7 +339,7 @@ const Home = () => {
           />
         ) : (
           <div className="placeholder">
-            <h2>Select a skill from the left to configure its subskills.</h2>
+            <h2>Select a primary skill from the left to configure its secondary skills.</h2>
           </div>
         )}
       </div>
@@ -343,3 +348,4 @@ const Home = () => {
 };
 
 export default Home;
+
